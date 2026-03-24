@@ -15,11 +15,7 @@ export const vietnameseNameArbitrary = fc.constantFrom(
 );
 
 export const vietnameseAddressArbitrary = fc.record({
-  address: fc.constantFrom(
-    '123 Đường ABC',
-    '456 Đường XYZ',
-    '789 Đường DEF'
-  ),
+  address: fc.constantFrom('123 Đường ABC', '456 Đường XYZ', '789 Đường DEF'),
   ward: fc.constantFrom('Phường 1', 'Phường 2', 'Phường 3'),
   district: fc.constantFrom('Quận 1', 'Quận 2', 'Quận 3'),
   city: fc.constantFrom('TP. Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng'),
@@ -111,7 +107,10 @@ export const orderArbitrary = fc.record({
     fullName: vietnameseNameArbitrary,
     email: fc.emailAddress(),
     phone: fc.stringMatching(/^0\d{9}$/),
-    ...vietnameseAddressArbitrary.value,
+    address: fc.constantFrom('123 Đường ABC', '456 Đường XYZ', '789 Đường DEF'),
+    ward: fc.constantFrom('Phường 1', 'Phường 2', 'Phường 3'),
+    district: fc.constantFrom('Quận 1', 'Quận 2', 'Quận 3'),
+    city: fc.constantFrom('TP. Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng'),
   }),
   items: fc.array(
     fc.record({
